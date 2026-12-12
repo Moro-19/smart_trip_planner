@@ -69,7 +69,10 @@ export default function InlineEditor({ value, label, onSave, validate }) {
         className="rounded border border-slate-400 px-2 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-700 dark:text-white"
       />
       {error && (
-        <p id="inline-editor-error" className="mt-1 text-xs text-red-700 dark:text-red-400">
+        <p
+          id="inline-editor-error"
+          className="mt-1 text-xs text-red-700 dark:text-red-400"
+        >
           {error}
         </p>
       )}

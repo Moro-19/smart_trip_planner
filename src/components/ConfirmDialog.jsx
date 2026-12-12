@@ -46,10 +46,16 @@ export default function ConfirmDialog({
         aria-describedby="confirm-message"
         className="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl dark:bg-slate-800"
       >
-        <h2 id="confirm-title" className="text-lg font-bold text-slate-900 dark:text-white">
+        <h2
+          id="confirm-title"
+          className="text-lg font-bold text-slate-900 dark:text-white"
+        >
           {title}
         </h2>
-        <p id="confirm-message" className="mt-2 text-sm text-slate-700 dark:text-slate-300">
+        <p
+          id="confirm-message"
+          className="mt-2 text-sm text-slate-700 dark:text-slate-300"
+        >
           {message}
         </p>
 

@@ -152,7 +152,10 @@ function moveActivity(data, payload) {
     return { ...markChanged(day, payload.now), activityIds: ids };
   });
 
-  const moved = { ...markChanged(activity, payload.now), dayId: payload.toDayId };
+  const moved = {
+    ...markChanged(activity, payload.now),
+    dayId: payload.toDayId,
+  };
 
   return {
     ...data,
@@ -282,7 +285,7 @@ export function tripReducer(state, action) {
       return {
         ...state,
         pendingSync: state.pendingSync.filter(
-          (mutation) => !action.payload.ids.includes(mutation.id)
+          (mutation) => !action.payload.ids.includes(mutation.id),
         ),
       };
 

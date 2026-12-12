@@ -16,7 +16,7 @@ async function startApp() {
           <App />
         </TripProvider>
       </ErrorBoundary>
-    </StrictMode>
+    </StrictMode>,
   );
 }
 

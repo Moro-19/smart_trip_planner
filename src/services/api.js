@@ -10,7 +10,9 @@ export async function sendChange(change) {
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
 
-    const error = new Error(body.message || `Request failed (status ${response.status})`);
+    const error = new Error(
+      body.message || `Request failed (status ${response.status})`,
+    );
     error.status = response.status;
     error.serverEntity = body.serverEntity;
     throw error;

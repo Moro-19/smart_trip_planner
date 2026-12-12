@@ -31,11 +31,17 @@ export default function Toolbar({
   }
 
   return (
-    <section aria-label="Search and filters" className="bg-slate-50 p-4 dark:bg-slate-900">
+    <section
+      aria-label="Search and filters"
+      className="bg-slate-50 p-4 dark:bg-slate-900"
+    >
       <div className="mx-auto flex max-w-7xl flex-col gap-4">
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-[200px] flex-1 sm:max-w-sm">
-            <label htmlFor="search-input" className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+            <label
+              htmlFor="search-input"
+              className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+            >
               Search activities
             </label>
             <input
@@ -58,7 +64,9 @@ export default function Toolbar({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">Filter by tag:</span>
+          <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            Filter by tag:
+          </span>
           {CATEGORY_TAGS.map((tag) => {
             const isSelected = selectedTags.includes(tag);
             const style = isSelected
@@ -90,12 +98,21 @@ export default function Toolbar({
         </div>
 
         <p role="status" className="text-sm text-slate-700 dark:text-slate-300">
-          {hasFilters ? `${resultCount} activit${resultCount === 1 ? "y" : "ies"} match your filters` : ""}
+          {hasFilters
+            ? `${resultCount} activit${resultCount === 1 ? "y" : "ies"} match your filters`
+            : ""}
         </p>
 
-        <form onSubmit={handleAddDay} noValidate className="flex flex-wrap items-start gap-3">
+        <form
+          onSubmit={handleAddDay}
+          noValidate
+          className="flex flex-wrap items-start gap-3"
+        >
           <div>
-            <label htmlFor="new-day-input" className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+            <label
+              htmlFor="new-day-input"
+              className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+            >
               New day
             </label>
             <input
@@ -109,7 +126,10 @@ export default function Toolbar({
               className="mt-1 w-64 max-w-full rounded border border-slate-400 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-700 dark:text-white"
             />
             {dayError && (
-              <p id="new-day-error" className="mt-1 text-xs text-red-700 dark:text-red-400">
+              <p
+                id="new-day-error"
+                className="mt-1 text-xs text-red-700 dark:text-red-400"
+              >
                 {dayError}
               </p>
             )}

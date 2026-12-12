@@ -38,15 +38,21 @@ export const handlers = [
     }
 
     if (serverMode === "error500") {
-      return HttpResponse.json({ message: "Simulated server error" }, { status: 500 });
+      return HttpResponse.json(
+        { message: "Simulated server error" },
+        { status: 500 },
+      );
     }
 
     const canConflict = change.kind !== "trip" && change.entity;
 
     if (serverMode === "conflict409" && canConflict) {
       return HttpResponse.json(
-        { message: "Version conflict", serverEntity: makeServerVersion(change.entity) },
-        { status: 409 }
+        {
+          message: "Version conflict",
+          serverEntity: makeServerVersion(change.entity),
+        },
+        { status: 409 },
       );
     }
 

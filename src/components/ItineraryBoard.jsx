@@ -10,7 +10,8 @@ export default function ItineraryBoard({
   onAddActivity,
   onDeleteActivity,
 }) {
-  const { days, activities, hydrated, moveActivity, renameDay, archiveDay } = useTrip();
+  const { days, activities, hydrated, moveActivity, renameDay, archiveDay } =
+    useTrip();
   const [announcement, setAnnouncement] = useState("");
   const dataRef = useRef({ days, activities });
   const focusIdRef = useRef(null);
@@ -24,18 +25,25 @@ export default function ItineraryBoard({
     if (!activityId) return;
 
     focusIdRef.current = null;
-    const button = document.querySelector(`[data-activity-id="${activityId}"] button`);
+    const button = document.querySelector(
+      `[data-activity-id="${activityId}"] button`,
+    );
     if (button) button.focus();
   }, [days]);
 
   const activeDays = useMemo(() => days.filter((day) => !day.archived), [days]);
-  const archivedDays = useMemo(() => days.filter((day) => day.archived), [days]);
+  const archivedDays = useMemo(
+    () => days.filter((day) => day.archived),
+    [days],
+  );
 
   const activitiesByDay = useMemo(() => {
     const result = {};
 
     days.forEach((day) => {
-      result[day.id] = day.activityIds.map((id) => activities[id]).filter(Boolean);
+      result[day.id] = day.activityIds
+        .map((id) => activities[id])
+        .filter(Boolean);
     });
 
     return result;
@@ -67,7 +75,8 @@ export default function ItineraryBoard({
 
       const noColumn = !targetColumn;
       const outOfRange =
-        targetColumn === column && (toIndex < 0 || toIndex >= column.activityIds.length);
+        targetColumn === column &&
+        (toIndex < 0 || toIndex >= column.activityIds.length);
 
       if (noColumn || outOfRange) {
         setAnnouncement("Can't move further in that direction");
@@ -80,9 +89,11 @@ export default function ItineraryBoard({
 
       moveActivity(activityId, targetColumn.id, toIndex);
       focusIdRef.current = activityId;
-      setAnnouncement(`Moved ${activity.title} to ${targetColumn.title}, position ${toIndex + 1}`);
+      setAnnouncement(
+        `Moved ${activity.title} to ${targetColumn.title}, position ${toIndex + 1}`,
+      );
     },
-    [moveActivity]
+    [moveActivity],
   );
 
   if (!hydrated) {
@@ -144,7 +155,9 @@ export default function ItineraryBoard({
 
       {archivedDays.length > 0 && (
         <section aria-label="Archived days" className="mt-6">
-          <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">Archived days</h2>
+          <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            Archived days
+          </h2>
           <ul className="mt-2 flex flex-wrap gap-2">
             {archivedDays.map((day) => (
               <li

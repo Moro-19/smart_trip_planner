@@ -63,7 +63,13 @@ export default function ConflictModal({ conflict, days, currency, onResolve }) {
   }, [onResolve]);
 
   const { change, serverEntity } = conflict;
-  const rows = getRows(change.kind, change.entity, serverEntity, days, currency);
+  const rows = getRows(
+    change.kind,
+    change.entity,
+    serverEntity,
+    days,
+    currency,
+  );
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4">
@@ -75,20 +81,35 @@ export default function ConflictModal({ conflict, days, currency, onResolve }) {
         aria-describedby="conflict-description"
         className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-slate-800"
       >
-        <h2 id="conflict-title" className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2
+          id="conflict-title"
+          className="text-xl font-bold text-slate-900 dark:text-white"
+        >
           Version conflict
         </h2>
-        <p id="conflict-description" className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-          This item was changed somewhere else. Choose which version to keep. Rows in yellow are different.
+        <p
+          id="conflict-description"
+          className="mt-2 text-sm text-slate-700 dark:text-slate-300"
+        >
+          This item was changed somewhere else. Choose which version to keep.
+          Rows in yellow are different.
         </p>
 
         <table className="mt-4 w-full border-collapse text-left text-sm">
-          <caption className="sr-only">Your version compared with the server version</caption>
+          <caption className="sr-only">
+            Your version compared with the server version
+          </caption>
           <thead>
             <tr className="border-b border-slate-300 text-slate-900 dark:border-slate-600 dark:text-white">
-              <th scope="col" className="p-2">Field</th>
-              <th scope="col" className="p-2">Your version</th>
-              <th scope="col" className="p-2">Server version</th>
+              <th scope="col" className="p-2">
+                Field
+              </th>
+              <th scope="col" className="p-2">
+                Your version
+              </th>
+              <th scope="col" className="p-2">
+                Server version
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -99,10 +120,15 @@ export default function ConflictModal({ conflict, days, currency, onResolve }) {
                 : "text-slate-800 dark:text-slate-200";
 
               return (
-                <tr key={row.label} className={`border-b border-slate-200 dark:border-slate-700 ${rowStyle}`}>
+                <tr
+                  key={row.label}
+                  className={`border-b border-slate-200 dark:border-slate-700 ${rowStyle}`}
+                >
                   <th scope="row" className="p-2">
                     {row.label}
-                    {isDifferent && <span className="sr-only"> (different)</span>}
+                    {isDifferent && (
+                      <span className="sr-only"> (different)</span>
+                    )}
                   </th>
                   <td className="p-2">{row.mine}</td>
                   <td className="p-2">{row.theirs}</td>

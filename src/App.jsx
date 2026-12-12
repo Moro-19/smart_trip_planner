@@ -1,11 +1,23 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import Header from "./components/Header";
 import Toolbar from "./components/Toolbar";
 import ItineraryBoard from "./components/ItineraryBoard";
 import ConfirmDialog from "./components/ConfirmDialog";
 import Toast from "./components/Toast";
 import { useTrip } from "./context/TripContext";
-import { getTheme, setTheme, getCurrency, setCurrency } from "./services/storage";
+import {
+  getTheme,
+  setTheme,
+  getCurrency,
+  setCurrency,
+} from "./services/storage";
 import {
   buildFilterSearch,
   getTripTotals,
@@ -14,7 +26,9 @@ import {
   readFiltersFromUrl,
 } from "./utils/helpers";
 
-const ActivityDetailModal = lazy(() => import("./components/ActivityDetailModal"));
+const ActivityDetailModal = lazy(
+  () => import("./components/ActivityDetailModal"),
+);
 const ConflictModal = lazy(() => import("./components/ConflictModal"));
 
 function ModalFallback() {
@@ -51,14 +65,19 @@ export default function App() {
 
   const [theme, updateTheme] = useState(getTheme());
   const [currency, updateCurrency] = useState(getCurrency());
-  const [query, setQuery] = useState(() => readFiltersFromUrl(window.location.search).query);
+  const [query, setQuery] = useState(
+    () => readFiltersFromUrl(window.location.search).query,
+  );
   const [selectedTags, setSelectedTags] = useState(
-    () => readFiltersFromUrl(window.location.search).tags
+    () => readFiltersFromUrl(window.location.search).tags,
   );
   const [modal, setModal] = useState(null);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
 
-  const totals = useMemo(() => getTripTotals(days, activities), [days, activities]);
+  const totals = useMemo(
+    () => getTripTotals(days, activities),
+    [days, activities],
+  );
 
   const resultCount = useMemo(() => {
     let count = 0;
@@ -68,17 +87,27 @@ export default function App() {
       .forEach((day) => {
         day.activityIds.forEach((id) => {
           const activity = activities[id];
-          if (activity && matchesFilters(activity, query, selectedTags)) count += 1;
+          if (activity && matchesFilters(activity, query, selectedTags))
+            count += 1;
         });
       });
 
     return count;
   }, [days, activities, query, selectedTags]);
 
-  const openAdd = useCallback((dayId) => setModal({ activityId: null, dayId }), []);
-  const openActivity = useCallback((activityId) => setModal({ activityId, dayId: null }), []);
+  const openAdd = useCallback(
+    (dayId) => setModal({ activityId: null, dayId }),
+    [],
+  );
+  const openActivity = useCallback(
+    (activityId) => setModal({ activityId, dayId: null }),
+    [],
+  );
   const closeModal = useCallback(() => setModal(null), []);
-  const askDelete = useCallback((activityId) => setPendingDeleteId(activityId), []);
+  const askDelete = useCallback(
+    (activityId) => setPendingDeleteId(activityId),
+    [],
+  );
   const cancelDelete = useCallback(() => setPendingDeleteId(null), []);
 
   const quickAdd = useCallback(() => {
@@ -90,7 +119,8 @@ export default function App() {
     openAdd(firstDay.id);
   }, [days, openAdd, showToast]);
 
-  const isDialogOpen = modal !== null || pendingDeleteId !== null || conflict !== null;
+  const isDialogOpen =
+    modal !== null || pendingDeleteId !== null || conflict !== null;
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -128,7 +158,8 @@ export default function App() {
 
       const isUndo = hasCtrl && key === "z";
       const isRedo = hasCtrl && key === "y";
-      const isQuickAdd = (hasCtrl && key === "n") || (event.altKey && event.code === "KeyN");
+      const isQuickAdd =
+        (hasCtrl && key === "n") || (event.altKey && event.code === "KeyN");
 
       if (!isUndo && !isRedo && !isQuickAdd) return;
       if (isTypingInField(document.activeElement)) return;
@@ -147,7 +178,9 @@ export default function App() {
 
   function handleToggleTag(tag) {
     setSelectedTags((previous) =>
-      previous.includes(tag) ? previous.filter((item) => item !== tag) : [...previous, tag]
+      previous.includes(tag)
+        ? previous.filter((item) => item !== tag)
+        : [...previous, tag],
     );
   }
 
@@ -170,11 +203,15 @@ export default function App() {
   async function handleLoadSeed() {
     try {
       const response = await fetch("/seed-data.json");
-      if (!response.ok) throw new Error("Seed file not found. Run npm run seed first.");
+      if (!response.ok)
+        throw new Error("Seed file not found. Run npm run seed first.");
 
       const data = await response.json();
       loadSeed(data);
-      showToast(`Loaded ${Object.keys(data.activities).length} seed activities.`, "success");
+      showToast(
+        `Loaded ${Object.keys(data.activities).length} seed activities.`,
+        "success",
+      );
     } catch (error) {
       showToast(error.message);
     }
@@ -186,9 +223,12 @@ export default function App() {
     setPendingDeleteId(null);
   }
 
-  const modalActivity = modal && modal.activityId ? activities[modal.activityId] : null;
+  const modalActivity =
+    modal && modal.activityId ? activities[modal.activityId] : null;
   const showModal = modal && (!modal.activityId || modalActivity);
-  const pendingDeleteActivity = pendingDeleteId ? activities[pendingDeleteId] : null;
+  const pendingDeleteActivity = pendingDeleteId
+    ? activities[pendingDeleteId]
+    : null;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900">

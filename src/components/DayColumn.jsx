@@ -1,7 +1,12 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ActivityCard from "./ActivityCard";
 import InlineEditor from "./InlineEditor";
-import { formatDuration, formatMoney, isOverpacked, matchesFilters } from "../utils/helpers";
+import {
+  formatDuration,
+  formatMoney,
+  isOverpacked,
+  matchesFilters,
+} from "../utils/helpers";
 import { validateDayTitle } from "../utils/validators";
 
 const VIRTUAL_THRESHOLD = 30;
@@ -45,8 +50,11 @@ function DayColumn({
   }, [dayActivities]);
 
   const visible = useMemo(
-    () => dayActivities.filter((activity) => matchesFilters(activity, query, selectedTags)),
-    [dayActivities, query, selectedTags]
+    () =>
+      dayActivities.filter((activity) =>
+        matchesFilters(activity, query, selectedTags),
+      ),
+    [dayActivities, query, selectedTags],
   );
 
   useEffect(() => {
@@ -67,9 +75,11 @@ function DayColumn({
       const toIndex = otherIds.indexOf(target.id);
 
       onMoveActivity(draggedId, current.day.id, toIndex);
-      onAnnounce(`Activity moved to ${current.day.title}, position ${toIndex + 1}`);
+      onAnnounce(
+        `Activity moved to ${current.day.title}, position ${toIndex + 1}`,
+      );
     },
-    [onMoveActivity, onAnnounce]
+    [onMoveActivity, onAnnounce],
   );
 
   function handleDragOver(event) {
@@ -97,7 +107,9 @@ function DayColumn({
     const otherIds = day.activityIds.filter((id) => id !== draggedId);
 
     onMoveActivity(draggedId, day.id, otherIds.length);
-    onAnnounce(`Activity moved to ${day.title}, position ${otherIds.length + 1}`);
+    onAnnounce(
+      `Activity moved to ${day.title}, position ${otherIds.length + 1}`,
+    );
   }
 
   const isVirtual = visible.length > VIRTUAL_THRESHOLD;
@@ -106,7 +118,10 @@ function DayColumn({
 
   if (isVirtual) {
     startIndex = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN);
-    endIndex = Math.min(visible.length, Math.ceil((scrollTop + LIST_HEIGHT) / ROW_HEIGHT) + OVERSCAN);
+    endIndex = Math.min(
+      visible.length,
+      Math.ceil((scrollTop + LIST_HEIGHT) / ROW_HEIGHT) + OVERSCAN,
+    );
   }
 
   const shownCards = visible.slice(startIndex, endIndex);
@@ -196,7 +211,9 @@ function DayColumn({
         {visible.length > 0 && !isVirtual && (
           <div className="flex flex-col gap-2">
             {shownCards.map((activity, i) => (
-              <div key={activity.id}>{renderCard(activity, startIndex + i)}</div>
+              <div key={activity.id}>
+                {renderCard(activity, startIndex + i)}
+              </div>
             ))}
           </div>
         )}
@@ -207,7 +224,12 @@ function DayColumn({
             style={{ height: LIST_HEIGHT }}
             className="overflow-y-auto"
           >
-            <div style={{ height: visible.length * ROW_HEIGHT, position: "relative" }}>
+            <div
+              style={{
+                height: visible.length * ROW_HEIGHT,
+                position: "relative",
+              }}
+            >
               {shownCards.map((activity, i) => {
                 const index = startIndex + i;
                 return (
@@ -234,12 +256,16 @@ function DayColumn({
 }
 
 function sameItems(first, second) {
-  return first.length === second.length && first.every((item, i) => item === second[i]);
+  return (
+    first.length === second.length &&
+    first.every((item, i) => item === second[i])
+  );
 }
 
 function haveSameProps(previous, next) {
   return Object.keys(next).every((key) => {
-    if (key === "dayActivities") return sameItems(previous.dayActivities, next.dayActivities);
+    if (key === "dayActivities")
+      return sameItems(previous.dayActivities, next.dayActivities);
     return previous[key] === next[key];
   });
 }

@@ -12,7 +12,9 @@ function ToastItem({ toast, onDismiss }) {
   const color = toast.type === "success" ? "bg-green-700" : "bg-red-700";
 
   return (
-    <div className={`flex items-center gap-3 rounded-lg px-4 py-3 text-white shadow-lg ${color}`}>
+    <div
+      className={`flex items-center gap-3 rounded-lg px-4 py-3 text-white shadow-lg ${color}`}
+    >
       <p className="flex-1 text-sm">{toast.message}</p>
       <button
         type="button"

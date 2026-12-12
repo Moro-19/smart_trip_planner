@@ -22,7 +22,8 @@ export default function Header({
   const [serverMode, setServerModeState] = useState(getServerMode());
 
   const isOverBudget = trip.budget > 0 && totals.cost > trip.budget;
-  const percentUsed = trip.budget > 0 ? Math.min((totals.cost / trip.budget) * 100, 100) : 0;
+  const percentUsed =
+    trip.budget > 0 ? Math.min((totals.cost / trip.budget) * 100, 100) : 0;
   const barColor = isOverBudget ? "bg-red-700" : "bg-green-700";
 
   function handleServerModeChange(event) {
@@ -38,7 +39,9 @@ export default function Header({
     <header className="bg-white p-4 shadow-md dark:bg-slate-800">
       <div className="mx-auto flex max-w-7xl flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Smart Trip Planner</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            Smart Trip Planner
+          </h1>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -89,7 +92,9 @@ export default function Header({
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <p className="text-xs font-medium uppercase text-slate-600 dark:text-slate-300">Total spend</p>
+            <p className="text-xs font-medium uppercase text-slate-600 dark:text-slate-300">
+              Total spend
+            </p>
             <p className="text-lg font-bold text-slate-900 dark:text-white">
               {formatMoney(totals.cost, currency)}
               <span className="text-sm font-normal text-slate-600 dark:text-slate-300">
@@ -98,9 +103,15 @@ export default function Header({
               </span>
             </p>
             <div className="mt-1 h-2 w-full rounded bg-slate-200 dark:bg-slate-600">
-              <div className={`h-2 rounded ${barColor}`} style={{ width: `${percentUsed}%` }} />
+              <div
+                className={`h-2 rounded ${barColor}`}
+                style={{ width: `${percentUsed}%` }}
+              />
             </div>
-            <p role="status" className="mt-1 text-xs font-semibold text-red-700 dark:text-red-400">
+            <p
+              role="status"
+              className="mt-1 text-xs font-semibold text-red-700 dark:text-red-400"
+            >
               {isOverBudget ? "Over budget" : ""}
             </p>
           </div>
@@ -121,17 +132,23 @@ export default function Header({
             <p className="text-xs font-medium uppercase text-slate-600 dark:text-slate-300">
               Scheduled activities
             </p>
-            <p className="text-lg font-bold text-slate-900 dark:text-white">{totals.count}</p>
+            <p className="text-lg font-bold text-slate-900 dark:text-white">
+              {totals.count}
+            </p>
             {pendingCount > 0 && (
               <p className="text-xs text-slate-700 dark:text-slate-300">
-                {pendingCount} change{pendingCount === 1 ? "" : "s"} waiting to sync
+                {pendingCount} change{pendingCount === 1 ? "" : "s"} waiting to
+                sync
               </p>
             )}
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3 dark:border-slate-600">
-          <label htmlFor="server-mode" className="text-xs text-slate-700 dark:text-slate-300">
+          <label
+            htmlFor="server-mode"
+            className="text-xs text-slate-700 dark:text-slate-300"
+          >
             Mock server mode (dev)
           </label>
           <select

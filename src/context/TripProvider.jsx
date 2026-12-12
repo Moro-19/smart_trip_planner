@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import { TripContext } from "./TripContext";
 import { tripReducer, initialState } from "./tripReducer";
 import { loadTrip, saveTrip } from "../services/storage";
@@ -21,7 +28,8 @@ function getChangeTarget(action) {
 
 function findEntity(data, target) {
   if (target.kind === "trip") return data.trip;
-  if (target.kind === "day") return data.days.find((day) => day.id === target.entityId);
+  if (target.kind === "day")
+    return data.days.find((day) => day.id === target.entityId);
   return data.activities[target.entityId] || null;
 }
 
@@ -70,7 +78,7 @@ export function TripProvider({ children }) {
         }
       }
     },
-    [showToast]
+    [showToast],
   );
 
   const runAction = useCallback(
@@ -94,7 +102,7 @@ export function TripProvider({ children }) {
 
       sendToServer(change, snapshot);
     },
-    [sendToServer]
+    [sendToServer],
   );
 
   const flushQueue = useCallback(async () => {
@@ -138,7 +146,10 @@ export function TripProvider({ children }) {
       const { change, serverEntity } = conflict;
 
       if (choice === "server" && change.kind === "activity") {
-        dispatch({ type: "REPLACE_ACTIVITY", payload: { activity: serverEntity } });
+        dispatch({
+          type: "REPLACE_ACTIVITY",
+          payload: { activity: serverEntity },
+        });
       }
 
       if (choice === "server" && change.kind === "day") {
@@ -146,7 +157,11 @@ export function TripProvider({ children }) {
       }
 
       if (choice === "mine") {
-        const forcedChange = { ...change, id: crypto.randomUUID(), force: true };
+        const forcedChange = {
+          ...change,
+          id: crypto.randomUUID(),
+          force: true,
+        };
         sendChange(forcedChange).catch(() => {
           dispatch({ type: "ENQUEUE_SYNC", payload: forcedChange });
         });
@@ -154,12 +169,13 @@ export function TripProvider({ children }) {
 
       setConflict(null);
     },
-    [conflict]
+    [conflict],
   );
 
   const setTrip = useCallback(
-    (changes) => runAction({ type: "SET_TRIP", payload: { changes, now: Date.now() } }),
-    [runAction]
+    (changes) =>
+      runAction({ type: "SET_TRIP", payload: { changes, now: Date.now() } }),
+    [runAction],
   );
 
   const addDay = useCallback(
@@ -168,18 +184,25 @@ export function TripProvider({ children }) {
         type: "ADD_DAY",
         payload: { id: crypto.randomUUID(), title, now: Date.now() },
       }),
-    [runAction]
+    [runAction],
   );
 
   const renameDay = useCallback(
-    (id, title) => runAction({ type: "RENAME_DAY", payload: { id, title, now: Date.now() } }),
-    [runAction]
+    (id, title) =>
+      runAction({
+        type: "RENAME_DAY",
+        payload: { id, title, now: Date.now() },
+      }),
+    [runAction],
   );
 
   const archiveDay = useCallback(
     (id, archived) =>
-      runAction({ type: "ARCHIVE_DAY", payload: { id, archived, now: Date.now() } }),
-    [runAction]
+      runAction({
+        type: "ARCHIVE_DAY",
+        payload: { id, archived, now: Date.now() },
+      }),
+    [runAction],
   );
 
   const addActivity = useCallback(
@@ -188,18 +211,22 @@ export function TripProvider({ children }) {
         type: "ADD_ACTIVITY",
         payload: { id: crypto.randomUUID(), dayId, fields, now: Date.now() },
       }),
-    [runAction]
+    [runAction],
   );
 
   const updateActivity = useCallback(
     (id, changes) =>
-      runAction({ type: "UPDATE_ACTIVITY", payload: { id, changes, now: Date.now() } }),
-    [runAction]
+      runAction({
+        type: "UPDATE_ACTIVITY",
+        payload: { id, changes, now: Date.now() },
+      }),
+    [runAction],
   );
 
   const deleteActivity = useCallback(
-    (id) => runAction({ type: "DELETE_ACTIVITY", payload: { id, now: Date.now() } }),
-    [runAction]
+    (id) =>
+      runAction({ type: "DELETE_ACTIVITY", payload: { id, now: Date.now() } }),
+    [runAction],
   );
 
   const moveActivity = useCallback(
@@ -208,7 +235,7 @@ export function TripProvider({ children }) {
         type: "MOVE_ACTIVITY",
         payload: { id, toDayId, toIndex, now: Date.now() },
       }),
-    [runAction]
+    [runAction],
   );
 
   const loadSeed = useCallback((data) => {
@@ -262,7 +289,7 @@ export function TripProvider({ children }) {
       loadSeed,
       undo,
       redo,
-    ]
+    ],
   );
 
   return <TripContext.Provider value={value}>{children}</TripContext.Provider>;

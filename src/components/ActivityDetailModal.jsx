@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { CATEGORY_TAGS, validateActivity, hasErrors } from "../utils/validators";
+import {
+  CATEGORY_TAGS,
+  validateActivity,
+  hasErrors,
+} from "../utils/validators";
 import { formatDuration, formatMoney, trapFocus } from "../utils/helpers";
 
 function makeDraft(activity) {
@@ -16,7 +20,12 @@ function makeDraft(activity) {
   };
 }
 
-export default function ActivityDetailModal({ activity, currency, onSave, onClose }) {
+export default function ActivityDetailModal({
+  activity,
+  currency,
+  onSave,
+  onClose,
+}) {
   const [isEditing, setIsEditing] = useState(!activity);
   const [draft, setDraft] = useState(makeDraft(activity));
   const [errors, setErrors] = useState({});
@@ -53,7 +62,9 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
 
   function handleTagToggle(tag) {
     const hasTag = draft.tags.includes(tag);
-    const tags = hasTag ? draft.tags.filter((t) => t !== tag) : [...draft.tags, tag];
+    const tags = hasTag
+      ? draft.tags.filter((t) => t !== tag)
+      : [...draft.tags, tag];
     setDraft({ ...draft, tags });
   }
 
@@ -83,7 +94,11 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
     setIsEditing(false);
   }
 
-  const heading = !activity ? "Add activity" : isEditing ? "Edit activity" : activity.title;
+  const heading = !activity
+    ? "Add activity"
+    : isEditing
+      ? "Edit activity"
+      : activity.title;
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4">
@@ -94,7 +109,10 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
         aria-labelledby="activity-modal-title"
         className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-slate-800"
       >
-        <h2 id="activity-modal-title" className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2
+          id="activity-modal-title"
+          className="text-xl font-bold text-slate-900 dark:text-white"
+        >
           {heading}
         </h2>
 
@@ -142,7 +160,10 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
         {isEditing && (
           <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
             <div>
-              <label htmlFor="activity-title" className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+              <label
+                htmlFor="activity-title"
+                className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+              >
                 Title
               </label>
               <input
@@ -152,18 +173,26 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
                 value={draft.title}
                 onChange={handleChange}
                 aria-invalid={errors.title ? "true" : "false"}
-                aria-describedby={errors.title ? "activity-title-error" : undefined}
+                aria-describedby={
+                  errors.title ? "activity-title-error" : undefined
+                }
                 className="mt-1 w-full rounded border border-slate-400 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-700 dark:text-white"
               />
               {errors.title && (
-                <p id="activity-title-error" className="mt-1 text-xs text-red-700 dark:text-red-400">
+                <p
+                  id="activity-title-error"
+                  className="mt-1 text-xs text-red-700 dark:text-red-400"
+                >
                   {errors.title}
                 </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="activity-notes" className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+              <label
+                htmlFor="activity-notes"
+                className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+              >
                 Notes
               </label>
               <textarea
@@ -173,11 +202,16 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
                 value={draft.notes}
                 onChange={handleChange}
                 aria-invalid={errors.notes ? "true" : "false"}
-                aria-describedby={errors.notes ? "activity-notes-error" : undefined}
+                aria-describedby={
+                  errors.notes ? "activity-notes-error" : undefined
+                }
                 className="mt-1 w-full rounded border border-slate-400 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-700 dark:text-white"
               />
               {errors.notes && (
-                <p id="activity-notes-error" className="mt-1 text-xs text-red-700 dark:text-red-400">
+                <p
+                  id="activity-notes-error"
+                  className="mt-1 text-xs text-red-700 dark:text-red-400"
+                >
                   {errors.notes}
                 </p>
               )}
@@ -185,7 +219,10 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label htmlFor="activity-duration" className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                <label
+                  htmlFor="activity-duration"
+                  className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                >
                   Duration (minutes)
                 </label>
                 <input
@@ -196,18 +233,26 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
                   value={draft.duration}
                   onChange={handleChange}
                   aria-invalid={errors.duration ? "true" : "false"}
-                  aria-describedby={errors.duration ? "activity-duration-error" : undefined}
+                  aria-describedby={
+                    errors.duration ? "activity-duration-error" : undefined
+                  }
                   className="mt-1 w-full rounded border border-slate-400 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-700 dark:text-white"
                 />
                 {errors.duration && (
-                  <p id="activity-duration-error" className="mt-1 text-xs text-red-700 dark:text-red-400">
+                  <p
+                    id="activity-duration-error"
+                    className="mt-1 text-xs text-red-700 dark:text-red-400"
+                  >
                     {errors.duration}
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="activity-cost" className="block text-sm font-medium text-slate-800 dark:text-slate-200">
+                <label
+                  htmlFor="activity-cost"
+                  className="block text-sm font-medium text-slate-800 dark:text-slate-200"
+                >
                   Estimated cost (L.E.)
                 </label>
                 <input
@@ -219,11 +264,16 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
                   value={draft.cost}
                   onChange={handleChange}
                   aria-invalid={errors.cost ? "true" : "false"}
-                  aria-describedby={errors.cost ? "activity-cost-error" : undefined}
+                  aria-describedby={
+                    errors.cost ? "activity-cost-error" : undefined
+                  }
                   className="mt-1 w-full rounded border border-slate-400 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-700 dark:text-white"
                 />
                 {errors.cost && (
-                  <p id="activity-cost-error" className="mt-1 text-xs text-red-700 dark:text-red-400">
+                  <p
+                    id="activity-cost-error"
+                    className="mt-1 text-xs text-red-700 dark:text-red-400"
+                  >
                     {errors.cost}
                   </p>
                 )}
@@ -231,10 +281,15 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
             </div>
 
             <fieldset>
-              <legend className="text-sm font-medium text-slate-800 dark:text-slate-200">Tags</legend>
+              <legend className="text-sm font-medium text-slate-800 dark:text-slate-200">
+                Tags
+              </legend>
               <div className="mt-2 flex flex-wrap gap-3">
                 {CATEGORY_TAGS.map((tag) => (
-                  <label key={tag} className="flex items-center gap-1 text-sm text-slate-800 dark:text-slate-200">
+                  <label
+                    key={tag}
+                    className="flex items-center gap-1 text-sm text-slate-800 dark:text-slate-200"
+                  >
                     <input
                       type="checkbox"
                       checked={draft.tags.includes(tag)}
@@ -245,7 +300,11 @@ export default function ActivityDetailModal({ activity, currency, onSave, onClos
                   </label>
                 ))}
               </div>
-              {errors.tags && <p className="mt-1 text-xs text-red-700 dark:text-red-400">{errors.tags}</p>}
+              {errors.tags && (
+                <p className="mt-1 text-xs text-red-700 dark:text-red-400">
+                  {errors.tags}
+                </p>
+              )}
             </fieldset>
 
             <div className="flex justify-end gap-3 pt-2">

@@ -131,7 +131,12 @@ function makeSeedData() {
   });
 
   return {
-    trip: { name: "Egypt Grand Tour", budget: 150000, version: 1, lastModifiedAt: now },
+    trip: {
+      name: "Egypt Grand Tour",
+      budget: 150000,
+      version: 1,
+      lastModifiedAt: now,
+    },
     days,
     activities,
   };
@@ -140,4 +145,6 @@ function makeSeedData() {
 const data = makeSeedData();
 writeFileSync("public/seed-data.json", JSON.stringify(data));
 
-console.log(`Created public/seed-data.json with ${Object.keys(data.activities).length} activities.`);
+console.log(
+  `Created public/seed-data.json with ${Object.keys(data.activities).length} activities.`,
+);

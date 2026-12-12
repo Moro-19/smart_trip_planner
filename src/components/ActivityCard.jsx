@@ -77,7 +77,9 @@ function ActivityCard({
         </button>
       </div>
 
-      <p className="mt-1 line-clamp-2 text-xs text-slate-600 dark:text-slate-300">{activity.notes}</p>
+      <p className="mt-1 line-clamp-2 text-xs text-slate-600 dark:text-slate-300">
+        {activity.notes}
+      </p>
 
       <div className="mt-auto flex items-center justify-between text-xs font-medium text-slate-700 dark:text-slate-200">
         <span>{formatDuration(Number(activity.duration))}</span>
