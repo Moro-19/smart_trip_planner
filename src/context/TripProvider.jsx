@@ -1,12 +1,5 @@
-import { TripContext } from "./tripContext";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { TripContext } from "./TripContext";
 import { tripReducer, initialState } from "./tripReducer";
 import { loadTrip, saveTrip } from "../services/storage";
 import { sendChange } from "../services/api";
@@ -218,6 +211,10 @@ export function TripProvider({ children }) {
     [runAction]
   );
 
+  const loadSeed = useCallback((data) => {
+    dispatch({ type: "HYDRATE", payload: { data, pendingSync: [] } });
+  }, []);
+
   const undo = useCallback(() => dispatch({ type: "UNDO" }), []);
   const redo = useCallback(() => dispatch({ type: "REDO" }), []);
 
@@ -243,6 +240,7 @@ export function TripProvider({ children }) {
       updateActivity,
       deleteActivity,
       moveActivity,
+      loadSeed,
       undo,
       redo,
     }),
@@ -261,6 +259,7 @@ export function TripProvider({ children }) {
       updateActivity,
       deleteActivity,
       moveActivity,
+      loadSeed,
       undo,
       redo,
     ]
